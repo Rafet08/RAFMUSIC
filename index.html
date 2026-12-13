@@ -1,1150 +1,291 @@
-```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAFFET | FIRKAAN</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #f4f4f4;
-    color: #171717;
-    font-family: Arial, sans-serif;
-}
-
-.container {
-    max-width: 950px;
-    margin: auto;
-    padding: 20px;
-}
-
-.header {
-    background: #111;
-    color: white;
-    padding: 28px;
-    border-radius: 14px;
-    margin-bottom: 18px;
-}
-
-.logo {
-    font-size: 30px;
-    font-weight: 900;
-    letter-spacing: 4px;
-}
-
-.header p {
-    color: #aaa;
-    margin-bottom: 0;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.card {
-    background: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 14px;
-    padding: 20px;
-    margin-bottom: 16px;
-}
-
-.profile {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.profile h2 {
-    margin-top: 0;
-}
-
-.profile p {
-    color: #666;
-    margin: 9px 0;
-}
-
-.profile-badge {
-    border: 1px solid #444;
-    padding: 12px 16px;
-    border-radius: 9px;
-    height: fit-content;
-    font-size: 12px;
-}
-
-.month-control {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-
-.month-control button {
-    background: #111;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 8px;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-#monthTitle {
-    font-size: 20px;
-    font-weight: bold;
-    text-align: center;
-}
-
-input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    width: 145px;
-}
-
-.rate-row, .advance-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-.stat {
-    background: #111;
-    color: white;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.stat span {
-    display: block;
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-.stat strong {
-    font-size: 23px;
-}
-
-.calendar {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
-    width: 100%;
-}
-
-.weekday {
-    text-align: center;
-    padding: 10px 0;
-    font-size: 12px;
-    color: #777;
-    font-weight: bold;
-}
-
-.day {
-    min-width: 0;
-    min-height: 75px;
-    background: #f3f3f3;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    user-select: none;
-}
-
-.day strong {
-    font-size: 17px;
-}
-
-.day small {
-    font-size: 10px;
-}
-
-.day.work {
-    background: #171717;
-    color: white;
-    border-color: #171717;
-}
-
-.day.off {
-    background: #e5e5e5;
-    color: #333;
-    border-color: #aaa;
-}
-
-.day.sick {
-    background: white;
-    border: 2px dashed #777;
-}
-
-.day.today {
-    outline: 2px solid #777;
-    outline-offset: 2px;
-}
-
-.day:active {
-    transform: scale(.96);
-}
-
-.legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    font-size: 12px;
-    color: #666;
-    margin-top: 16px;
-}
-
-.legend span {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    background: #111;
-}
-
-.dot.off {
-    background: #aaa;
-}
-
-.dot.sick {
-    background: white;
-    border: 1px solid #777;
-}
-
-.dot.empty {
-    background: #eee;
-    border: 1px solid #ccc;
-}
-
-.action {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    border: 1px solid #111;
-    border-radius: 8px;
-    background: #111;
-    color: white;
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.action.light {
-    background: white;
-    color: #111;
-}
-
-.action.danger {
-    background: white;
-    color: #b22;
-    border-color: #b22;
-}
-
-.action:hover {
-    opacity: .8;
-}
-
-.hint {
-    font-size: 12px;
-    color: #888;
-    line-height: 1.5;
-}
-
-.result {
-    display: flex;
-    justify-content: space-between;
-    margin: 14px 0;
-    gap: 10px;
-}
-
-.result strong {
-    text-align: right;
-}
-
-hr {
-    border: 0;
-    border-top: 1px solid #eee;
-    margin: 18px 0;
-}
-
-footer {
-    text-align: center;
-    color: #999;
-    padding: 20px;
-    font-size: 12px;
-}
-
-@media(max-width: 500px) {
-    .container {
-        padding: 12px;
-    }
-
-    .header {
-        padding: 20px;
-    }
-
-    .card {
-        padding: 14px;
-    }
-
-    .day {
-        min-height: 60px;
-    }
-
-    .day small {
-        font-size: 9px;
-    }
-
-    .day strong {
-        font-size: 15px;
-    }
-
-    .stat {
-        padding: 14px;
-    }
-
-    .stat strong {
-        font-size: 19px;
-    }
-
-    #monthTitle {
-        font-size: 16px;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>RAF MUSIC — слушай своё</title>
+  <style>
+    :root{--bg:#09090f;--panel:#12121d;--panel2:#191927;--muted:#9292a8;--text:#f7f7fb;--accent:#9b6cff;--accent2:#6d4aff;--line:rgba(255,255,255,.09);--green:#49d69a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,rgba(117,72,220,.22),transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:112px}
+    button,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px 28px 30px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:38px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.7px;font-size:21px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#b58aff,#6945ee);display:grid;place-items:center;box-shadow:0 8px 28px #7549df55}
+    .brand-mark svg{width:23px}.header-actions{display:flex;gap:10px;align-items:center}
+    .btn{border:1px solid var(--line);background:#ffffff0a;color:var(--text);padding:11px 16px;border-radius:12px;font-weight:650;transition:.2s}
+    .btn:hover{background:#ffffff16;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#a77aff,#704cff);border:0}.btn.small{padding:8px 12px;font-size:13px}
+    .hero{position:relative;overflow:hidden;border:1px solid #ffffff12;border-radius:26px;padding:38px 40px;margin-bottom:30px;background:linear-gradient(110deg,#24173d 0%,#17152c 48%,#171323 100%)}
+    .hero:after{content:"♫";position:absolute;right:9%;top:-76px;font-size:310px;line-height:1;color:#ffffff0b;transform:rotate(12deg);pointer-events:none}
+    .eyebrow{color:#c6aaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-1.8px;margin:12px 0}.hero p{color:#c4bdd4;max-width:480px;line-height:1.6;margin:0 0 22px}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0 18px}.toolbar h2{font-size:22px;margin:0}.search{width:min(330px,100%);position:relative}.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 15px 12px 42px;color:var(--text);outline:none}.search input:focus,.field input:focus{border-color:#9b6cff88;box-shadow:0 0 0 3px #9b6cff1a}.search span{position:absolute;left:14px;top:10px;color:var(--muted);font-size:18px}
+    .status{color:var(--muted);font-size:13px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+    .song{background:linear-gradient(180deg,#171724,#11111a);border:1px solid var(--line);border-radius:18px;padding:12px;min-width:0;transition:.2s}.song:hover{transform:translateY(-3px);border-color:#a77aff66}
+    .cover{width:100%;aspect-ratio:1/1;border-radius:13px;background:linear-gradient(135deg,#3c2c66,#17172a);display:grid;place-items:center;overflow:hidden;position:relative;color:#d7c6ff;font-size:54px}.cover img{width:100%;height:100%;object-fit:cover}.song-info{padding:12px 2px 4px;min-width:0}.song-title{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-artist{color:var(--muted);font-size:13px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.play{width:38px;height:38px;border:0;border-radius:50%;background:linear-gradient(135deg,#aa80ff,#704cff);color:white;font-size:16px}.delete{border:0;background:transparent;color:#ff8c9b;font-size:12px;padding:8px}
+    .empty{border:1px dashed #ffffff26;border-radius:18px;padding:42px 20px;text-align:center;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:7px}
+    .admin-panel{display:none;margin:28px 0;background:var(--panel);border:1px solid #a77aff55;border-radius:20px;padding:22px}.admin-panel.visible{display:block}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.admin-head h2{margin:0;font-size:19px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;color:#c9c4d6;font-size:12px;font-weight:700;margin:0 0 7px}.field input{width:100%;padding:12px 13px;background:#09090f;border:1px solid var(--line);border-radius:11px;color:white;outline:none}.field.full{grid-column:1/-1}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:12px 0 16px}.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.message{font-size:13px;color:var(--green);min-height:18px;margin-top:10px}
+    .modal{display:none;position:fixed;inset:0;z-index:20;background:#000b;backdrop-filter:blur(8px);padding:20px;place-items:center}.modal.open{display:grid}.dialog{width:min(420px,100%);background:#171724;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 80px #0009}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}.dialog .field{margin:12px 0}.dialog-actions{display:flex;gap:10px;margin-top:18px}.dialog-actions button{flex:1}.error{color:#ff9aa7;font-size:13px;min-height:18px;margin-top:8px}
+    .player{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#11111bea;backdrop-filter:blur(22px);border-top:1px solid var(--line);padding:12px 24px}.player-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}.now{display:flex;align-items:center;gap:11px;min-width:0}.mini-cover{width:46px;height:46px;border-radius:9px;background:linear-gradient(135deg,#573a8b,#222);display:grid;place-items:center;overflow:hidden;flex:none}.mini-cover img{width:100%;height:100%;object-fit:cover}.now-text{min-width:0}.now-title{font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-artist{font-size:11px;color:var(--muted);margin-top:4px}.controls{display:flex;align-items:center;gap:16px}.control{border:0;background:transparent;color:white;font-size:21px}.control.main{width:40px;height:40px;border-radius:50%;background:white;color:#111;font-size:16px}.progress-wrap{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;min-width:0}.progress{width:100%;accent-color:#a77aff;cursor:pointer}.volume{justify-self:end;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.player-inner{grid-template-columns:1fr auto}.progress-wrap{grid-column:1/-1;grid-row:2}.volume{display:none}}
+    @media(max-width:600px){.shell{padding:17px 15px 25px}header{margin-bottom:23px}.brand{font-size:18px}.brand-mark{width:38px;height:38px}.header-actions .btn{padding:9px 11px;font-size:12px}.hero{padding:28px 23px;border-radius:21px}.hero:after{right:-3%;font-size:220px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.song{padding:9px;border-radius:15px}.song-info{padding-top:10px}.admin-panel{padding:16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.player{padding:10px 13px}.player-inner{gap:12px}.controls{gap:12px}.now{max-width:155px}.now-title{font-size:12px}}
+  </style>
 </head>
-
 <body>
-
-<div class="container">
-
-    <header class="header">
-        <div class="logo">RAFFET.</div>
-        <p>PERSONAL WORK & SALARY TRACKER</p>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div> RAF MUSIC</div>
+      <div class="header-actions">
+        <button class="btn" id="adminBtn">Войти администратору</button>
+        <button class="btn primary" id="libraryBtn">Моя музыка</button>
+      </div>
     </header>
 
-    <!-- ПРОФИЛЬ -->
+    <section class="hero">
+      <div class="eyebrow">Твоя музыка. Твоё настроение.</div>
+      <h1>Слушай то,<br>что любишь.</h1>
+      <p>Открывай любимые треки, находи новые звучания и собирай свою музыкальную коллекцию в одном месте.</p>
+      <button class="btn primary" id="scrollSongs">Открыть музыку&nbsp; →</button>
+    </section>
 
-    <div class="card">
-        <div class="profile">
-            <div>
-                <h2>Рафет</h2>
-                <p>🏪 Место работы: <b>Firkaan</b></p>
-                <p>👤 Должность: Продавец</p>
-                <p>🍷 Отдел: Вино, водка и другие товары</p>
-                <p>💰 Оплата: 7 100 ₸ / день</p>
-            </div>
-
-            <div class="profile-badge">
-                PERSONAL ACCOUNT
-            </div>
+    <section class="admin-panel" id="adminPanel">
+      <div class="admin-head"><h2>✦ Панель администратора</h2><button class="btn small" id="logoutBtn">Выйти</button></div>
+      <form id="songForm">
+        <div class="form-grid">
+          <div class="field"><label for="songTitle">НАЗВАНИЕ ПЕСНИ *</label><input id="songTitle" required maxlength="100" placeholder="Например, Ночная дорога"></div>
+          <div class="field"><label for="songArtist">ИСПОЛНИТЕЛЬ *</label><input id="songArtist" required maxlength="100" placeholder="Имя исполнителя"></div>
+          <div class="field full"><label for="songUrl">ПРЯМАЯ ССЫЛКА НА MP3 *</label><input id="songUrl" type="url" required placeholder="https://example.com/music/song.mp3"></div>
+          <div class="field full"><label for="coverUrl">ССЫЛКА НА ОБЛОЖКУ (необязательно)</label><input id="coverUrl" type="url" placeholder="https://example.com/images/cover.jpg"></div>
         </div>
+        <p class="hint">Добавляй прямую ссылку на аудиофайл MP3, доступный для прослушивания в браузере. Файлы пока не загружаются в Firebase — сайт сохраняет ссылки и информацию о песнях.</p>
+        <div class="form-actions"><button class="btn primary" type="submit" id="addSongBtn">＋ Добавить песню</button></div>
+        <div class="message" id="adminMessage" role="status"></div>
+      </form>
+    </section>
+
+    <div class="toolbar" id="songsSection">
+      <h2>Твоя музыкальная коллекция</h2>
+      <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти песню или исполнителя..."></div>
     </div>
+    <p class="status" id="songCount">Подключаем музыку...</p>
+    <div class="grid" id="songGrid"><div class="empty"><b>Загружаем коллекцию</b>Подключаемся к RAF MUSIC</div></div>
+  </div>
 
-    <!-- ВЫБОР МЕСЯЦА -->
-
-    <div class="card">
-        <div class="month-control">
-            <button onclick="changeMonth(-1)">←</button>
-            <div id="monthTitle"></div>
-            <button onclick="changeMonth(1)">→</button>
-        </div>
+  <div class="player">
+    <div class="player-inner">
+      <div class="now">
+        <div class="mini-cover" id="miniCover">♫</div>
+        <div class="now-text"><div class="now-title" id="nowTitle">Выбери песню</div><div class="now-artist" id="nowArtist">RAF MUSIC</div></div>
+      </div>
+      <div class="controls">
+        <button class="control" id="prevBtn" aria-label="Предыдущая песня">⏮</button>
+        <button class="control main" id="playBtn" aria-label="Воспроизвести">▶</button>
+        <button class="control" id="nextBtn" aria-label="Следующая песня">⏭</button>
+      </div>
+      <div class="volume">♫ &nbsp; RAF MUSIC</div>
+      <div class="progress-wrap"><span id="currentTime">0:00</span><input class="progress" id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
     </div>
+  </div>
+  <audio id="audio"></audio>
 
-    <!-- ДНЕВНАЯ ОПЛАТА -->
-
-    <div class="card">
-        <div class="rate-row">
-            <div>
-                <b>Дневная зарплата</b>
-                <p class="hint">Оплата за один рабочий день</p>
-            </div>
-
-            <input id="rate" type="number" min="0" value="7100">
-        </div>
+  <div class="modal" id="loginModal">
+    <div class="dialog">
+      <h2>Вход администратора</h2>
+      <p>Войди с тем Email и паролем, которые ты создал в Firebase Authentication.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">EMAIL</label><input id="email" type="email" required autocomplete="username" placeholder="admin@example.com"></div>
+        <div class="field"><label for="password">ПАРОЛЬ</label><input id="password" type="password" required autocomplete="current-password" placeholder="Твой пароль"></div>
+        <div class="error" id="loginError"></div>
+        <div class="dialog-actions"><button type="button" class="btn" id="cancelLogin">Отмена</button><button class="btn primary" type="submit">Войти</button></div>
+      </form>
     </div>
+  </div>
 
-    <!-- СТАТИСТИКА -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    // Конфигурация твоего проекта Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAQHW2rFcZNu80ULkmKEsvQTwetZMiZZQ",
+      authDomain: "raf-music-27257.firebaseapp.com",
+      projectId: "raf-music-27257",
+      storageBucket: "raf-music-27257.firebasestorage.app",
+      messagingSenderId: "18268906432",
+      appId: "1:18268906432:web:a745dffa97734350d31e25"
+    };
 
-    <div class="stats">
+    const ADMIN_UID = "74cYYGwcXQbS76KBfnlk3MJLQOQ2";
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
 
-        <div class="stat">
-            <span>ЗАРАБОТАНО</span>
-            <strong id="earned">0 ₸</strong>
-        </div>
+    const $ = id => document.getElementById(id);
+    const audio = $("audio");
+    let songs = [];
+    let currentSongId = null;
+    let isAdmin = false;
 
-        <div class="stat">
-            <span>РАБОЧИЕ ДНИ</span>
-            <strong id="work">0</strong>
-        </div>
-
-        <div class="stat">
-            <span>ВЫХОДНЫЕ</span>
-            <strong id="off">0</strong>
-        </div>
-
-        <div class="stat">
-            <span>БОЛЬНИЧНЫЕ</span>
-            <strong id="sick">0</strong>
-        </div>
-
-    </div>
-
-    <!-- КАЛЕНДАРЬ -->
-
-    <div class="card" style="margin-top:16px">
-
-        <h3>📅 Календарь работы</h3>
-
-        <p class="hint">
-            Нажимай на любую дату, чтобы изменить статус.
-        </p>
-
-        <div class="calendar" id="calendar"></div>
-
-        <div class="legend">
-            <span><i class="dot"></i> Работа</span>
-            <span><i class="dot off"></i> Выходной</span>
-            <span><i class="dot sick"></i> Больничный</span>
-            <span><i class="dot empty"></i> Не отмечено</span>
-        </div>
-
-        <p class="hint">
-            Работа → Выходной → Больничный → Не отмечено.
-        </p>
-
-    </div>
-
-    <!-- ВЫПЛАТЫ -->
-
-    <div class="card">
-
-        <h3>💳 Мои выплаты</h3>
-
-        <div class="advance-row">
-            <div>
-                <b>Полученный аванс</b>
-                <p class="hint">Укажи сумму, которую уже получил</p>
-            </div>
-
-            <input id="advance" type="number" min="0" value="0">
-        </div>
-
-        <hr>
-
-        <div class="result">
-            Остаток зарплаты:
-            <strong id="remaining">0 ₸</strong>
-        </div>
-
-        <div class="result">
-            Всего заработано:
-            <strong id="totalEarned">0 ₸</strong>
-        </div>
-
-    </div>
-
-    <!-- ИТОГ -->
-
-    <div class="card">
-
-        <h3>📊 Статистика месяца</h3>
-
-        <div class="result">
-            Всего дней:
-            <strong id="total">0</strong>
-        </div>
-
-        <div class="result">
-            Отмечено дней:
-            <strong id="marked">0</strong>
-        </div>
-
-        <div class="result">
-            Осталось отметить:
-            <strong id="unmarked">0</strong>
-        </div>
-
-        <div class="result">
-            Потенциальный заработок:
-            <strong id="potential">0 ₸</strong>
-        </div>
-
-    </div>
-
-    <!-- ОТЧЁТЫ -->
-
-    <div class="card">
-
-        <h3>📁 Мои отчёты</h3>
-
-        <button class="action" onclick="exportExcel()">
-            📥 Скачать отчёт для Excel
-        </button>
-
-        <button class="action light" onclick="backup()">
-            💾 Сохранить резервную копию
-        </button>
-
-        <button class="action light" onclick="restoreFile()">
-            📂 Восстановить данные
-        </button>
-
-        <input
-            type="file"
-            id="restoreInput"
-            accept=".json"
-            style="display:none"
-            onchange="restore(event)"
-        >
-
-        <button class="action danger" onclick="clearMonth()">
-            Очистить текущий месяц
-        </button>
-
-        <p class="hint">
-            Сохраняй резервную копию, чтобы не потерять данные.
-        </p>
-
-    </div>
-
-    <footer>
-        RAFFET © 2026<br>
-        FIRKAAN • PERSONAL WORK ACCOUNT
-    </footer>
-
-</div>
-
-<script>
-
-// ==============================
-// НАСТРОЙКИ
-// ==============================
-
-const months = [
-    "Январь", "Февраль", "Март", "Апрель",
-    "Май", "Июнь", "Июль", "Август",
-    "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
-];
-
-const weekdays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
-
-const today = new Date();
-
-let year = today.getFullYear();
-let month = today.getMonth();
-
-let data = {};
-
-try {
-    data = JSON.parse(localStorage.getItem("raffetData") || "{}");
-} catch(e) {
-    data = {};
-}
-
-let settings = {};
-
-try {
-    settings = JSON.parse(localStorage.getItem("raffetSettings") || "{}");
-} catch(e) {
-    settings = {};
-}
-
-const rateInput = document.getElementById("rate");
-const advanceInput = document.getElementById("advance");
-
-rateInput.value = settings.rate ?? 7100;
-
-// ==============================
-// СОХРАНЕНИЕ
-// ==============================
-
-function save() {
-    localStorage.setItem("raffetData", JSON.stringify(data));
-}
-
-function saveSettings() {
-    settings.rate = Number(rateInput.value) || 0;
-
-    localStorage.setItem(
-        "raffetSettings",
-        JSON.stringify(settings)
-    );
-}
-
-function key() {
-    return year + "-" + String(month + 1).padStart(2, "0");
-}
-
-function getMonth() {
-    if (!data[key()]) {
-        data[key()] = {
-            days: {},
-            advance: 0
-        };
+    function escapeHtml(value="") {
+      return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
+    function validHttpUrl(value) {
+      try { const u = new URL(value); return u.protocol === "https:" || u.protocol === "http:"; }
+      catch { return false; }
+    }
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return "0:00";
+      const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
+      return `${m}:${String(s).padStart(2,"0")}`;
+    }
+    function setCover(element, url) {
+      if (url && validHttpUrl(url)) {
+        const img = document.createElement("img");
+        img.src = url; img.alt = "Обложка"; img.loading = "lazy";
+        img.onerror = () => { element.innerHTML = "♫"; };
+        element.replaceChildren(img);
+      } else element.textContent = "♫";
+    }
+    function renderSongs() {
+      const term = $("searchInput").value.trim().toLowerCase();
+      const filtered = songs.filter(s => `${s.title||""} ${s.artist||""}`.toLowerCase().includes(term));
+      $("songCount").textContent = `${filtered.length} ${filtered.length === 1 ? "песня" : "песен"}${term ? " найдено" : " в коллекции"}`;
+      const grid = $("songGrid");
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.innerHTML = `<b>${songs.length ? "Ничего не найдено" : "Пока здесь нет песен"}</b>${songs.length ? "Попробуй изменить запрос." : "Администратор скоро добавит музыку."}`;
+        grid.appendChild(empty); return;
+      }
+      filtered.forEach(song => {
+        const card = document.createElement("article");
+        card.className = "song";
+        const cover = document.createElement("div"); cover.className = "cover"; setCover(cover, song.coverUrl);
+        const info = document.createElement("div"); info.className = "song-info";
+        const title = document.createElement("div"); title.className = "song-title"; title.textContent = song.title || "Без названия";
+        const artist = document.createElement("div"); artist.className = "song-artist"; artist.textContent = song.artist || "Неизвестный исполнитель";
+        const bottom = document.createElement("div"); bottom.className = "song-bottom";
+        const play = document.createElement("button"); play.className = "play"; play.type = "button"; play.textContent = currentSongId === song.id && !audio.paused ? "Ⅱ" : "▶"; play.setAttribute("aria-label","Воспроизвести");
+        play.addEventListener("click", () => playSong(song.id));
+        bottom.appendChild(play);
+        if (isAdmin) {
+          const del = document.createElement("button"); del.className = "delete"; del.type = "button"; del.textContent = "Удалить";
+          del.addEventListener("click", () => deleteSong(song.id, song.title)); bottom.appendChild(del);
+        }
+        info.append(title, artist, bottom); card.append(cover, info); grid.appendChild(card);
+      });
+    }
+    function updatePlayer(song) {
+      $("nowTitle").textContent = song.title || "Без названия";
+      $("nowArtist").textContent = song.artist || "Неизвестный исполнитель";
+      setCover($("miniCover"), song.coverUrl);
+    }
+    async function playSong(id) {
+      const song = songs.find(s => s.id === id); if (!song) return;
+      if (currentSongId === id) {
+        if (audio.paused) audio.play().catch(() => alert("Не удалось воспроизвести файл. Проверь MP3-ссылку."));
+        else audio.pause();
+      } else {
+        currentSongId = id; audio.src = song.audioUrl; updatePlayer(song);
+        audio.play().catch(() => alert("Не удалось воспроизвести файл. Проверь, что ссылка ведёт прямо на MP3 и файл доступен."));
+      }
+      renderSongs();
+    }
+    function playRelative(direction) {
+      if (!songs.length) return;
+      let index = songs.findIndex(s => s.id === currentSongId);
+      index = index < 0 ? 0 : (index + direction + songs.length) % songs.length;
+      playSong(songs[index].id);
+    }
+    async function deleteSong(id, title) {
+      if (!isAdmin || !confirm(`Удалить песню «${title || "Без названия"}»?`)) return;
+      try { await db.collection("songs").doc(id).delete(); }
+      catch (e) { alert("Не удалось удалить песню: " + e.message); }
     }
 
-    if (!data[key()].days) {
-        data[key()].days = {};
-    }
-
-    return data[key()];
-}
-
-function money(number) {
-    return new Intl.NumberFormat("ru-RU").format(number) + " ₸";
-}
-
-// ==============================
-// СТАТУС ДНЯ
-// ==============================
-
-function status(day) {
-    return getMonth().days[day] || "";
-}
-
-function changeDay(day) {
-
-    const statuses = ["work", "off", "sick", ""];
-
-    const current = status(day);
-
-    const index = statuses.indexOf(current);
-
-    const next = statuses[(index + 1) % statuses.length];
-
-    getMonth().days[day] = next;
-
-    save();
-
-    render();
-}
-
-// ==============================
-// ПЕРЕКЛЮЧЕНИЕ МЕСЯЦА
-// ==============================
-
-function changeMonth(value) {
-
-    month += value;
-
-    if (month < 0) {
-        month = 11;
-        year--;
-    }
-
-    if (month > 11) {
-        month = 0;
-        year++;
-    }
-
-    render();
-}
-
-// ==============================
-// ГЛАВНЫЙ КАЛЕНДАРЬ
-// ==============================
-
-function render() {
-
-    document.getElementById("monthTitle").textContent =
-        months[month] + " " + year;
-
-    const calendar = document.getElementById("calendar");
-
-    calendar.innerHTML = "";
-
-    // Заголовки дней недели
-
-    weekdays.forEach(name => {
-
-        const el = document.createElement("div");
-
-        el.className = "weekday";
-
-        el.textContent = name;
-
-        calendar.appendChild(el);
-
+    $("searchInput").addEventListener("input", renderSongs);
+    $("scrollSongs").addEventListener("click", () => $("songsSection").scrollIntoView({behavior:"smooth"}));
+    $("libraryBtn").addEventListener("click", () => $("songsSection").scrollIntoView({behavior:"smooth"}));
+    $("adminBtn").addEventListener("click", () => {
+      if (isAdmin) $("adminPanel").scrollIntoView({behavior:"smooth"});
+      else { $("loginError").textContent = ""; $("loginModal").classList.add("open"); }
+    });
+    $("cancelLogin").addEventListener("click", () => $("loginModal").classList.remove("open"));
+    $("loginModal").addEventListener("click", e => { if (e.target === $("loginModal")) $("loginModal").classList.remove("open"); });
+    $("loginForm").addEventListener("submit", async e => {
+      e.preventDefault(); $("loginError").textContent = "";
+      try {
+        const credential = await auth.signInWithEmailAndPassword($("email").value.trim(), $("password").value);
+        if (credential.user.uid !== ADMIN_UID) {
+          await auth.signOut();
+          $("loginError").textContent = "У этого аккаунта нет прав администратора.";
+          return;
+        }
+        $("loginModal").classList.remove("open"); $("password").value = "";
+      } catch (error) {
+        $("loginError").textContent = error.code === "auth/invalid-credential" ? "Неверный Email или пароль." : error.message;
+      }
+    });
+    $("logoutBtn").addEventListener("click", () => auth.signOut());
+    auth.onAuthStateChanged(user => {
+      isAdmin = !!user && user.uid === ADMIN_UID;
+      $("adminPanel").classList.toggle("visible", isAdmin);
+      $("adminBtn").textContent = isAdmin ? "Панель администратора" : "Войти администратору";
+      renderSongs();
     });
 
-    // Первый день месяца
-
-    const firstDay =
-        (new Date(year, month, 1).getDay() + 6) % 7;
-
-    // Количество дней
-
-    const total =
-        new Date(year, month + 1, 0).getDate();
-
-    // Пустые клетки перед первым числом
-
-    for (let i = 0; i < firstDay; i++) {
-
-        const empty = document.createElement("div");
-
-        calendar.appendChild(empty);
-
-    }
-
-    let work = 0;
-    let off = 0;
-    let sick = 0;
-    let marked = 0;
-
-    // Создание чисел календаря
-
-    for (let d = 1; d <= total; d++) {
-
-        const s = status(d);
-
-        const el = document.createElement("div");
-
-        el.className = "day";
-
-        if (
-            today.getFullYear() === year &&
-            today.getMonth() === month &&
-            today.getDate() === d
-        ) {
-            el.classList.add("today");
-        }
-
-        const labels = {
-            work: "Работа",
-            off: "Выходной",
-            sick: "Больничный",
-            "": "—"
-        };
-
-        if (s === "work") {
-            work++;
-            el.classList.add("work");
-        }
-
-        if (s === "off") {
-            off++;
-            el.classList.add("off");
-        }
-
-        if (s === "sick") {
-            sick++;
-            el.classList.add("sick");
-        }
-
-        if (s !== "") {
-            marked++;
-        }
-
-        const number = document.createElement("strong");
-
-        number.textContent = d;
-
-        const label = document.createElement("small");
-
-        label.textContent = labels[s];
-
-        el.appendChild(number);
-
-        el.appendChild(label);
-
-        el.onclick = function() {
-            changeDay(d);
-        };
-
-        calendar.appendChild(el);
-
-    }
-
-    // ==============================
-    // РАСЧЁТ ЗАРПЛАТЫ
-    // ==============================
-
-    const rate = Math.max(0, Number(rateInput.value) || 0);
-
-    const advance = getMonth().advance || 0;
-
-    const earned = work * rate;
-
-    document.getElementById("earned").textContent =
-        money(earned);
-
-    document.getElementById("totalEarned").textContent =
-        money(earned);
-
-    document.getElementById("work").textContent = work;
-
-    document.getElementById("off").textContent = off;
-
-    document.getElementById("sick").textContent = sick;
-
-    document.getElementById("remaining").textContent =
-        money(earned - advance);
-
-    document.getElementById("total").textContent = total;
-
-    document.getElementById("marked").textContent = marked;
-
-    document.getElementById("unmarked").textContent =
-        total - marked;
-
-    document.getElementById("potential").textContent =
-        money((work + (total - marked)) * rate);
-
-    advanceInput.value = advance;
-
-    saveSettings();
-
-}
-
-// ==============================
-// ИЗМЕНЕНИЕ ЗАРПЛАТЫ
-// ==============================
-
-rateInput.addEventListener("input", function() {
-    render();
-});
-
-// ==============================
-// АВАНС
-// ==============================
-
-advanceInput.addEventListener("input", function() {
-
-    getMonth().advance =
-        Math.max(0, Number(advanceInput.value) || 0);
-
-    save();
-
-    render();
-
-});
-
-// ==============================
-// ОЧИСТКА МЕСЯЦА
-// ==============================
-
-function clearMonth() {
-
-    if (!confirm("Удалить отметки и аванс за этот месяц?")) {
-        return;
-    }
-
-    delete data[key()];
-
-    save();
-
-    render();
-
-}
-
-// ==============================
-// ЭКСПОРТ EXCEL
-// ==============================
-
-function exportExcel() {
-
-    const total =
-        new Date(year, month + 1, 0).getDate();
-
-    const rate = Number(rateInput.value) || 0;
-
-    let rows = "";
-
-    let work = 0;
-    let off = 0;
-    let sick = 0;
-
-    for (let d = 1; d <= total; d++) {
-
-        const s = status(d);
-
-        const labels = {
-            work: "Работа",
-            off: "Выходной",
-            sick: "Больничный",
-            "": "Не отмечено"
-        };
-
-        const amount = s === "work" ? rate : 0;
-
-        if (s === "work") work++;
-        if (s === "off") off++;
-        if (s === "sick") sick++;
-
-        const date =
-            String(d).padStart(2, "0") + "." +
-            String(month + 1).padStart(2, "0") + "." +
-            year;
-
-        rows += `
-            <tr>
-                <td>${date}</td>
-                <td>${labels[s]}</td>
-                <td>${amount}</td>
-            </tr>
-        `;
-    }
-
-    const earned = work * rate;
-
-    const advance = getMonth().advance || 0;
-
-    const excel = `
-    <html>
-    <head>
-    <meta charset="UTF-8">
-
-    <style>
-        body {
-            font-family: Arial;
-        }
-
-        table {
-            border-collapse: collapse;
-        }
-
-        td, th {
-            border: 1px solid #999;
-            padding: 10px;
-        }
-
-        th {
-            background: #222;
-            color: white;
-        }
-
-        .total {
-            background: #eee;
-            font-weight: bold;
-        }
-
-        col.date {
-            width: 130px;
-        }
-
-        col.status {
-            width: 170px;
-        }
-
-        col.money {
-            width: 150px;
-        }
-    </style>
-    </head>
-
-    <body>
-
-    <h2>RAFFET | FIRKAAN</h2>
-
-    <h3>Отчёт за ${months[month]} ${year}</h3>
-
-    <p>Сотрудник: Рафет</p>
-    <p>Должность: Продавец</p>
-    <p>Дневная оплата: ${rate} тенге</p>
-
-    <table>
-        <colgroup>
-            <col class="date">
-            <col class="status">
-            <col class="money">
-        </colgroup>
-
-        <tr>
-            <th>Дата</th>
-            <th>Статус</th>
-            <th>Заработок (₸)</th>
-        </tr>
-
-        ${rows}
-
-        <tr class="total">
-            <td colspan="2">ИТОГО ЗАРАБОТАНО</td>
-            <td>${earned}</td>
-        </tr>
-
-        <tr class="total">
-            <td colspan="2">АВАНС</td>
-            <td>${advance}</td>
-        </tr>
-
-        <tr class="total">
-            <td colspan="2">ОСТАТОК</td>
-            <td>${earned - advance}</td>
-        </tr>
-    </table>
-
-    <br>
-
-    Рабочих дней: ${work}<br>
-    Выходных: ${off}<br>
-    Больничных: ${sick}
-
-    </body>
-    </html>
-    `;
-
-    const blob = new Blob(
-        ["\ufeff", excel],
-        {
-            type: "application/vnd.ms-excel;charset=utf-8"
-        }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-
-    a.href = url;
-
-    a.download =
-        "RAFFET_FIRKAAN_" + key() + ".xls";
-
-    document.body.appendChild(a);
-
-    a.click();
-
-    a.remove();
-
-    URL.revokeObjectURL(url);
-
-}
-
-// ==============================
-// РЕЗЕРВНАЯ КОПИЯ
-// ==============================
-
-function backup() {
-
-    const backupData = {
-        name: "RAFFET FIRKAAN",
-        version: 1,
-        data: data,
-        settings: settings
-    };
-
-    const blob = new Blob(
-        [JSON.stringify(backupData, null, 2)],
-        {
-            type: "application/json"
-        }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-
-    a.href = url;
-
-    a.download = "RAFFET_BACKUP.json";
-
-    document.body.appendChild(a);
-
-    a.click();
-
-    a.remove();
-
-    URL.revokeObjectURL(url);
-
-}
-
-// ==============================
-// ВОССТАНОВЛЕНИЕ
-// ==============================
-
-function restoreFile() {
-
-    document.getElementById("restoreInput").click();
-
-}
-
-function restore(event) {
-
-    const file = event.target.files[0];
-
-    if (!file) return;
-
-    const reader = new FileReader();
-
-    reader.onload = function() {
-
-        try {
-
-            const obj = JSON.parse(reader.result);
-
-            if (!obj.data) {
-                throw new Error("Неверный файл");
-            }
-
-            if (!confirm("Заменить текущие данные резервной копией?")) {
-                return;
-            }
-
-            data = obj.data;
-
-            settings = obj.settings || {};
-
-            save();
-
-            localStorage.setItem(
-                "raffetSettings",
-                JSON.stringify(settings)
-            );
-
-            rateInput.value = settings.rate ?? 7100;
-
-            render();
-
-            alert("Данные успешно восстановлены!");
-
-        } catch(error) {
-
-            alert("Ошибка файла. Выбери правильную резервную копию.");
-
-        }
-
-        event.target.value = "";
-
-    };
-
-    reader.readAsText(file);
-
-}
-
-// ==============================
-// ЗАПУСК САЙТА
-// ==============================
-
-render();
-
-</script>
-
+    $("songForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const title = $("songTitle").value.trim();
+      const artist = $("songArtist").value.trim();
+      const audioUrl = $("songUrl").value.trim();
+      const coverUrl = $("coverUrl").value.trim();
+      const message = $("adminMessage"); message.textContent = "";
+      if (!validHttpUrl(audioUrl) || (coverUrl && !validHttpUrl(coverUrl))) {
+        message.style.color = "#ff9aa7"; message.textContent = "Укажи корректную ссылку, начинающуюся с http:// или https://."; return;
+      }
+      const button = $("addSongBtn"); button.disabled = true; button.textContent = "Добавляем...";
+      try {
+        await db.collection("songs").add({
+          title, artist, audioUrl, coverUrl,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          createdBy: auth.currentUser.uid
+        });
+        $("songForm").reset(); message.style.color = "var(--green)"; message.textContent = "Песня добавлена в RAF MUSIC!";
+      } catch (error) {
+        message.style.color = "#ff9aa7"; message.textContent = "Ошибка: " + error.message;
+      } finally { button.disabled = false; button.textContent = "＋ Добавить песню"; }
+    });
+
+    db.collection("songs").orderBy("createdAt","desc").onSnapshot(snapshot => {
+      songs = snapshot.docs.map(doc => ({id:doc.id, ...doc.data()}));
+      renderSongs();
+      if (currentSongId && !songs.some(s => s.id === currentSongId)) {
+        audio.pause(); audio.removeAttribute("src"); currentSongId = null;
+        $("nowTitle").textContent = "Выбери песню"; $("nowArtist").textContent = "RAF MUSIC"; $("miniCover").textContent = "♫";
+      }
+    }, error => {
+      $("songCount").textContent = "Не удалось загрузить музыку";
+      $("songGrid").innerHTML = `<div class="empty"><b>Ошибка подключения к базе</b>${escapeHtml(error.message)}<br>Проверь правила Firestore и настройки проекта.</div>`;
+    });
+
+    $("playBtn").addEventListener("click", () => {
+      if (!currentSongId && songs.length) playSong(songs[0].id);
+      else if (currentSongId) playSong(currentSongId);
+    });
+    $("prevBtn").addEventListener("click", () => playRelative(-1));
+    $("nextBtn").addEventListener("click", () => playRelative(1));
+    audio.addEventListener("play", () => { $("playBtn").textContent = "Ⅱ"; renderSongs(); });
+    audio.addEventListener("pause", () => { $("playBtn").textContent = "▶"; renderSongs(); });
+    audio.addEventListener("ended", () => playRelative(1));
+    audio.addEventListener("loadedmetadata", () => { $("duration").textContent = formatTime(audio.duration); });
+    audio.addEventListener("timeupdate", () => {
+      $("currentTime").textContent = formatTime(audio.currentTime);
+      $("progress").value = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
+    });
+    $("progress").addEventListener("input", () => {
+      if (audio.duration) audio.currentTime = audio.duration * Number($("progress").value) / 100;
+    });
+  </script>
 </body>
 </html>
-```
