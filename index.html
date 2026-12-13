@@ -25,6 +25,7 @@
     .admin-panel{display:none;margin:28px 0;background:var(--panel);border:1px solid #a77aff55;border-radius:20px;padding:22px}.admin-panel.visible{display:block}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.admin-head h2{margin:0;font-size:19px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;color:#c9c4d6;font-size:12px;font-weight:700;margin:0 0 7px}.field input{width:100%;padding:12px 13px;background:#09090f;border:1px solid var(--line);border-radius:11px;color:white;outline:none}.field.full{grid-column:1/-1}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:12px 0 16px}.form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.message{font-size:13px;color:var(--green);min-height:18px;margin-top:10px}
     .modal{display:none;position:fixed;inset:0;z-index:20;background:#000b;backdrop-filter:blur(8px);padding:20px;place-items:center}.modal.open{display:grid}.dialog{width:min(420px,100%);background:#171724;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 80px #0009}.dialog h2{margin:0 0 8px}.dialog p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}.dialog .field{margin:12px 0}.dialog-actions{display:flex;gap:10px;margin-top:18px}.dialog-actions button{flex:1}.error{color:#ff9aa7;font-size:13px;min-height:18px;margin-top:8px}
     .player{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#11111bea;backdrop-filter:blur(22px);border-top:1px solid var(--line);padding:12px 24px}.player-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}.now{display:flex;align-items:center;gap:11px;min-width:0}.mini-cover{width:46px;height:46px;border-radius:9px;background:linear-gradient(135deg,#573a8b,#222);display:grid;place-items:center;overflow:hidden;flex:none}.mini-cover img{width:100%;height:100%;object-fit:cover}.now-text{min-width:0}.now-title{font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now-artist{font-size:11px;color:var(--muted);margin-top:4px}.controls{display:flex;align-items:center;gap:16px}.control{border:0;background:transparent;color:white;font-size:21px}.control.main{width:40px;height:40px;border-radius:50%;background:white;color:#111;font-size:16px}.progress-wrap{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;min-width:0}.progress{width:100%;accent-color:#a77aff;cursor:pointer}.volume{justify-self:end;color:var(--muted);font-size:12px}
+    .youtube-stage{display:none;margin:20px 0 28px;padding:14px;background:#12121d;border:1px solid var(--line);border-radius:18px}.youtube-stage.visible{display:block}.youtube-stage h3{font-size:14px;margin:0 0 10px;color:#d9c9ff}.youtube-frame{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;background:#050508;border-radius:12px;overflow:hidden}.youtube-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     @media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.player-inner{grid-template-columns:1fr auto}.progress-wrap{grid-column:1/-1;grid-row:2}.volume{display:none}}
     @media(max-width:600px){.shell{padding:17px 15px 25px}header{margin-bottom:23px}.brand{font-size:18px}.brand-mark{width:38px;height:38px}.header-actions .btn{padding:9px 11px;font-size:12px}.hero{padding:28px 23px;border-radius:21px}.hero:after{right:-3%;font-size:220px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.song{padding:9px;border-radius:15px}.song-info{padding-top:10px}.admin-panel{padding:16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.player{padding:10px 13px}.player-inner{gap:12px}.controls{gap:12px}.now{max-width:155px}.now-title{font-size:12px}}
   </style>
@@ -38,7 +39,6 @@
         <button class="btn primary" id="libraryBtn">Моя музыка</button>
       </div>
     </header>
-
     <section class="hero">
       <div class="eyebrow">Твоя музыка. Твоё настроение.</div>
       <h1>Слушай то,<br>что любишь.</h1>
@@ -52,10 +52,10 @@
         <div class="form-grid">
           <div class="field"><label for="songTitle">НАЗВАНИЕ ПЕСНИ *</label><input id="songTitle" required maxlength="100" placeholder="Например, Ночная дорога"></div>
           <div class="field"><label for="songArtist">ИСПОЛНИТЕЛЬ *</label><input id="songArtist" required maxlength="100" placeholder="Имя исполнителя"></div>
-          <div class="field full"><label for="songUrl">ПРЯМАЯ ССЫЛКА НА MP3 *</label><input id="songUrl" type="url" required placeholder="https://example.com/music/song.mp3"></div>
+          <div class="field full"><label for="songUrl">ССЫЛКА НА YOUTUBE *</label><input id="songUrl" type="url" required placeholder="https://www.youtube.com/watch?v=..."></div>
           <div class="field full"><label for="coverUrl">ССЫЛКА НА ОБЛОЖКУ (необязательно)</label><input id="coverUrl" type="url" placeholder="https://example.com/images/cover.jpg"></div>
         </div>
-        <p class="hint">Добавляй прямую ссылку на аудиофайл MP3, доступный для прослушивания в браузере. Файлы пока не загружаются в Firebase — сайт сохраняет ссылки и информацию о песнях.</p>
+        <p class="hint">Вставь ссылку на YouTube-видео или YouTube Music. Сайт сохранит видео в каталоге и будет воспроизводить его через встроенный YouTube-плеер. Не все видео разрешено встраивать; скачивание аудио не выполняется.</p>
         <div class="form-actions"><button class="btn primary" type="submit" id="addSongBtn">＋ Добавить песню</button></div>
         <div class="message" id="adminMessage" role="status"></div>
       </form>
@@ -67,14 +67,16 @@
     </div>
     <p class="status" id="songCount">Подключаем музыку...</p>
     <div class="grid" id="songGrid"><div class="empty"><b>Загружаем коллекцию</b>Подключаемся к RAF MUSIC</div></div>
+
+    <section class="youtube-stage" id="youtubeStage">
+      <h3>Сейчас играет на YouTube</h3>
+      <div class="youtube-frame"><div id="youtubePlayer"></div></div>
+    </section>
   </div>
 
   <div class="player">
     <div class="player-inner">
-      <div class="now">
-        <div class="mini-cover" id="miniCover">♫</div>
-        <div class="now-text"><div class="now-title" id="nowTitle">Выбери песню</div><div class="now-artist" id="nowArtist">RAF MUSIC</div></div>
-      </div>
+      <div class="now"><div class="mini-cover" id="miniCover">♫</div><div class="now-text"><div class="now-title" id="nowTitle">Выбери песню</div><div class="now-artist" id="nowArtist">RAF MUSIC</div></div></div>
       <div class="controls">
         <button class="control" id="prevBtn" aria-label="Предыдущая песня">⏮</button>
         <button class="control main" id="playBtn" aria-label="Воспроизвести">▶</button>
@@ -88,8 +90,7 @@
 
   <div class="modal" id="loginModal">
     <div class="dialog">
-      <h2>Вход администратора</h2>
-      <p>Войди с тем Email и паролем, которые ты создал в Firebase Authentication.</p>
+      <h2>Вход администратора</h2><p>Войди с тем Email и паролем, которые ты создал в Firebase Authentication.</p>
       <form id="loginForm">
         <div class="field"><label for="email">EMAIL</label><input id="email" type="email" required autocomplete="username" placeholder="admin@example.com"></div>
         <div class="field"><label for="password">ПАРОЛЬ</label><input id="password" type="password" required autocomplete="current-password" placeholder="Твой пароль"></div>
@@ -99,11 +100,11 @@
     </div>
   </div>
 
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
-    // Конфигурация твоего проекта Firebase
     const firebaseConfig = {
       apiKey: "AIzaSyCAQHW2rFcZNu80ULkmKEsvQTwetZMiZZQ",
       authDomain: "raf-music-27257.firebaseapp.com",
@@ -112,61 +113,61 @@
       messagingSenderId: "18268906432",
       appId: "1:18268906432:web:a745dffa97734350d31e25"
     };
-
     const ADMIN_UID = "74cYYGwcXQbS76KBfnlk3MJLQOQ2";
     firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-
+    const auth = firebase.auth(), db = firebase.firestore();
     const $ = id => document.getElementById(id);
     const audio = $("audio");
-    let songs = [];
-    let currentSongId = null;
-    let isAdmin = false;
+    let songs = [], currentSongId = null, isAdmin = false, ytPlayer = null, ytReady = false, progressTimer = null;
 
-    function escapeHtml(value="") {
-      return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    }
     function validHttpUrl(value) {
       try { const u = new URL(value); return u.protocol === "https:" || u.protocol === "http:"; }
       catch { return false; }
     }
+    function extractYouTubeId(value) {
+      try {
+        const u = new URL(value.trim());
+        const host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
+        if (host === "youtu.be") return u.pathname.split("/").filter(Boolean)[0] || null;
+        if (["youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host)) {
+          if (u.searchParams.get("v")) return u.searchParams.get("v");
+          const parts = u.pathname.split("/").filter(Boolean);
+          if (["embed","shorts","live","v"].includes(parts[0]) && parts[1]) return parts[1];
+        }
+      } catch {}
+      return null;
+    }
     function formatTime(seconds) {
-      if (!Number.isFinite(seconds)) return "0:00";
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
       const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
       return `${m}:${String(s).padStart(2,"0")}`;
     }
     function setCover(element, url) {
       if (url && validHttpUrl(url)) {
-        const img = document.createElement("img");
-        img.src = url; img.alt = "Обложка"; img.loading = "lazy";
-        img.onerror = () => { element.innerHTML = "♫"; };
-        element.replaceChildren(img);
+        const img = document.createElement("img"); img.src = url; img.alt = "Обложка"; img.loading = "lazy";
+        img.onerror = () => { element.textContent = "♫"; }; element.replaceChildren(img);
       } else element.textContent = "♫";
     }
     function renderSongs() {
       const term = $("searchInput").value.trim().toLowerCase();
       const filtered = songs.filter(s => `${s.title||""} ${s.artist||""}`.toLowerCase().includes(term));
       $("songCount").textContent = `${filtered.length} ${filtered.length === 1 ? "песня" : "песен"}${term ? " найдено" : " в коллекции"}`;
-      const grid = $("songGrid");
-      grid.innerHTML = "";
+      const grid = $("songGrid"); grid.innerHTML = "";
       if (!filtered.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
+        const empty = document.createElement("div"); empty.className = "empty";
         empty.innerHTML = `<b>${songs.length ? "Ничего не найдено" : "Пока здесь нет песен"}</b>${songs.length ? "Попробуй изменить запрос." : "Администратор скоро добавит музыку."}`;
         grid.appendChild(empty); return;
       }
       filtered.forEach(song => {
-        const card = document.createElement("article");
-        card.className = "song";
-        const cover = document.createElement("div"); cover.className = "cover"; setCover(cover, song.coverUrl);
+        const card = document.createElement("article"); card.className = "song";
+        const cover = document.createElement("div"); cover.className = "cover"; setCover(cover, song.coverUrl || (song.youtubeId ? `https://i.ytimg.com/vi/${encodeURIComponent(song.youtubeId)}/hqdefault.jpg` : ""));
         const info = document.createElement("div"); info.className = "song-info";
         const title = document.createElement("div"); title.className = "song-title"; title.textContent = song.title || "Без названия";
         const artist = document.createElement("div"); artist.className = "song-artist"; artist.textContent = song.artist || "Неизвестный исполнитель";
         const bottom = document.createElement("div"); bottom.className = "song-bottom";
-        const play = document.createElement("button"); play.className = "play"; play.type = "button"; play.textContent = currentSongId === song.id && !audio.paused ? "Ⅱ" : "▶"; play.setAttribute("aria-label","Воспроизвести");
-        play.addEventListener("click", () => playSong(song.id));
-        bottom.appendChild(play);
+        const play = document.createElement("button"); play.className = "play"; play.type = "button";
+        play.textContent = currentSongId === song.id && isCurrentlyPlaying() ? "Ⅱ" : "▶";
+        play.setAttribute("aria-label","Воспроизвести"); play.addEventListener("click", () => playSong(song.id)); bottom.appendChild(play);
         if (isAdmin) {
           const del = document.createElement("button"); del.className = "delete"; del.type = "button"; del.textContent = "Удалить";
           del.addEventListener("click", () => deleteSong(song.id, song.title)); bottom.appendChild(del);
@@ -174,19 +175,39 @@
         info.append(title, artist, bottom); card.append(cover, info); grid.appendChild(card);
       });
     }
+    function isCurrentlyPlaying() {
+      if (!currentSongId) return false;
+      const s = songs.find(x => x.id === currentSongId);
+      return s && s.youtubeId ? !!ytPlayer && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1 : !audio.paused;
+    }
     function updatePlayer(song) {
       $("nowTitle").textContent = song.title || "Без названия";
       $("nowArtist").textContent = song.artist || "Неизвестный исполнитель";
-      setCover($("miniCover"), song.coverUrl);
+      setCover($("miniCover"), song.coverUrl || (song.youtubeId ? `https://i.ytimg.com/vi/${encodeURIComponent(song.youtubeId)}/default.jpg` : ""));
     }
-    async function playSong(id) {
+    function stopProgressTimer() { if (progressTimer) { clearInterval(progressTimer); progressTimer = null; } }
+    function startYouTubeProgress() {
+      stopProgressTimer();
+      progressTimer = setInterval(() => {
+        if (!ytPlayer || !ytPlayer.getCurrentTime) return;
+        const current = ytPlayer.getCurrentTime() || 0, duration = ytPlayer.getDuration() || 0;
+        $("currentTime").textContent = formatTime(current); $("duration").textContent = formatTime(duration);
+        $("progress").value = duration ? current / duration * 100 : 0;
+      }, 500);
+    }
+    function playSong(id) {
       const song = songs.find(s => s.id === id); if (!song) return;
-      if (currentSongId === id) {
-        if (audio.paused) audio.play().catch(() => alert("Не удалось воспроизвести файл. Проверь MP3-ссылку."));
-        else audio.pause();
+      currentSongId = id; updatePlayer(song);
+      if (song.youtubeId) {
+        audio.pause(); audio.removeAttribute("src"); $("youtubeStage").classList.add("visible");
+        if (!ytReady || !ytPlayer) { alert("YouTube-плеер ещё загружается. Подожди несколько секунд и нажми Play ещё раз."); return; }
+        ytPlayer.loadVideoById(song.youtubeId); $("playBtn").textContent = "Ⅱ"; startYouTubeProgress();
+      } else if (song.audioUrl) {
+        $("youtubeStage").classList.remove("visible"); if (ytPlayer && ytReady) ytPlayer.stopVideo();
+        if (audio.src && currentSongId === id && !audio.paused) audio.pause();
+        else { audio.src = song.audioUrl; audio.play().catch(() => alert("Не удалось воспроизвести аудиофайл. Проверь ссылку.")); }
       } else {
-        currentSongId = id; audio.src = song.audioUrl; updatePlayer(song);
-        audio.play().catch(() => alert("Не удалось воспроизвести файл. Проверь, что ссылка ведёт прямо на MP3 и файл доступен."));
+        alert("У этой записи нет ссылки на YouTube или аудиофайл."); return;
       }
       renderSongs();
     }
@@ -202,6 +223,26 @@
       catch (e) { alert("Не удалось удалить песню: " + e.message); }
     }
 
+    window.onYouTubeIframeAPIReady = function() {
+      ytPlayer = new YT.Player("youtubePlayer", {
+        width: "640", height: "360", videoId: "",
+        playerVars: {playsinline: 1, rel: 0},
+        events: {
+          onReady: () => { ytReady = true; },
+          onStateChange: event => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              $("playBtn").textContent = "Ⅱ"; startYouTubeProgress();
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              $("playBtn").textContent = "▶";
+              if (event.data === YT.PlayerState.ENDED) playRelative(1);
+            }
+            renderSongs();
+          },
+          onError: () => alert("YouTube не разрешает воспроизвести это видео. Попробуй другую ссылку.")
+        }
+      });
+    };
+
     $("searchInput").addEventListener("input", renderSongs);
     $("scrollSongs").addEventListener("click", () => $("songsSection").scrollIntoView({behavior:"smooth"}));
     $("libraryBtn").addEventListener("click", () => $("songsSection").scrollIntoView({behavior:"smooth"}));
@@ -216,9 +257,7 @@
       try {
         const credential = await auth.signInWithEmailAndPassword($("email").value.trim(), $("password").value);
         if (credential.user.uid !== ADMIN_UID) {
-          await auth.signOut();
-          $("loginError").textContent = "У этого аккаунта нет прав администратора.";
-          return;
+          await auth.signOut(); $("loginError").textContent = "У этого аккаунта нет прав администратора."; return;
         }
         $("loginModal").classList.remove("open"); $("password").value = "";
       } catch (error) {
@@ -234,20 +273,19 @@
     });
 
     $("songForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      if (!isAdmin) return;
-      const title = $("songTitle").value.trim();
-      const artist = $("songArtist").value.trim();
-      const audioUrl = $("songUrl").value.trim();
-      const coverUrl = $("coverUrl").value.trim();
-      const message = $("adminMessage"); message.textContent = "";
-      if (!validHttpUrl(audioUrl) || (coverUrl && !validHttpUrl(coverUrl))) {
-        message.style.color = "#ff9aa7"; message.textContent = "Укажи корректную ссылку, начинающуюся с http:// или https://."; return;
+      e.preventDefault(); if (!isAdmin) return;
+      const title = $("songTitle").value.trim(), artist = $("songArtist").value.trim();
+      const youtubeUrl = $("songUrl").value.trim(), youtubeId = extractYouTubeId(youtubeUrl);
+      const coverUrl = $("coverUrl").value.trim(), message = $("adminMessage"); message.textContent = "";
+      if (!youtubeId || (coverUrl && !validHttpUrl(coverUrl))) {
+        message.style.color = "#ff9aa7";
+        message.textContent = "Проверь YouTube-ссылку и ссылку на обложку. Подойдут youtube.com/watch?v=..., youtu.be/... и youtube.com/shorts/...";
+        return;
       }
       const button = $("addSongBtn"); button.disabled = true; button.textContent = "Добавляем...";
       try {
         await db.collection("songs").add({
-          title, artist, audioUrl, coverUrl,
+          title, artist, youtubeId, youtubeUrl, coverUrl,
           createdAt: firebase.firestore.FieldValue.serverTimestamp(),
           createdBy: auth.currentUser.uid
         });
@@ -258,25 +296,31 @@
     });
 
     db.collection("songs").orderBy("createdAt","desc").onSnapshot(snapshot => {
-      songs = snapshot.docs.map(doc => ({id:doc.id, ...doc.data()}));
-      renderSongs();
+      songs = snapshot.docs.map(doc => ({id:doc.id, ...doc.data()})); renderSongs();
       if (currentSongId && !songs.some(s => s.id === currentSongId)) {
-        audio.pause(); audio.removeAttribute("src"); currentSongId = null;
-        $("nowTitle").textContent = "Выбери песню"; $("nowArtist").textContent = "RAF MUSIC"; $("miniCover").textContent = "♫";
+        audio.pause(); audio.removeAttribute("src"); if (ytPlayer && ytReady) ytPlayer.stopVideo();
+        currentSongId = null; $("nowTitle").textContent = "Выбери песню"; $("nowArtist").textContent = "RAF MUSIC";
+        $("miniCover").textContent = "♫"; $("youtubeStage").classList.remove("visible"); $("playBtn").textContent = "▶"; stopProgressTimer();
       }
     }, error => {
       $("songCount").textContent = "Не удалось загрузить музыку";
-      $("songGrid").innerHTML = `<div class="empty"><b>Ошибка подключения к базе</b>${escapeHtml(error.message)}<br>Проверь правила Firestore и настройки проекта.</div>`;
+      $("songGrid").innerHTML = `<div class="empty"><b>Ошибка подключения к базе</b>${String(error.message).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}<br>Проверь правила Firestore и настройки проекта.</div>`;
     });
 
     $("playBtn").addEventListener("click", () => {
-      if (!currentSongId && songs.length) playSong(songs[0].id);
-      else if (currentSongId) playSong(currentSongId);
+      if (!currentSongId && songs.length) { playSong(songs[0].id); return; }
+      const song = songs.find(s => s.id === currentSongId); if (!song) return;
+      if (song.youtubeId && ytPlayer && ytReady) {
+        if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+        else ytPlayer.playVideo();
+      } else if (song.audioUrl) {
+        if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+      }
     });
     $("prevBtn").addEventListener("click", () => playRelative(-1));
     $("nextBtn").addEventListener("click", () => playRelative(1));
     audio.addEventListener("play", () => { $("playBtn").textContent = "Ⅱ"; renderSongs(); });
-    audio.addEventListener("pause", () => { $("playBtn").textContent = "▶"; renderSongs(); });
+    audio.addEventListener("pause", () => { if (!currentSongId || !songs.find(s => s.id === currentSongId)?.youtubeId) $("playBtn").textContent = "▶"; renderSongs(); });
     audio.addEventListener("ended", () => playRelative(1));
     audio.addEventListener("loadedmetadata", () => { $("duration").textContent = formatTime(audio.duration); });
     audio.addEventListener("timeupdate", () => {
@@ -284,7 +328,10 @@
       $("progress").value = audio.duration ? audio.currentTime / audio.duration * 100 : 0;
     });
     $("progress").addEventListener("input", () => {
-      if (audio.duration) audio.currentTime = audio.duration * Number($("progress").value) / 100;
+      const song = songs.find(s => s.id === currentSongId);
+      if (song?.youtubeId && ytPlayer && ytReady) {
+        const duration = ytPlayer.getDuration() || 0; if (duration) ytPlayer.seekTo(duration * Number($("progress").value) / 100, true);
+      } else if (audio.duration) audio.currentTime = audio.duration * Number($("progress").value) / 100;
     });
   </script>
 </body>
